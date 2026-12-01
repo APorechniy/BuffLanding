@@ -23,94 +23,72 @@
     margin: 0 auto;
 }
 
-.topRow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* Триал чуть шире и массивнее */
-    gap: 24px;
-    max-width: 920px;
-    margin: 0 auto 30px;
-    align-items: stretch;
-}
-
-/* НИЖНИЙ РЯД: 3 регулярных тарифа */
+/* НИЖНИЙ РЯД: 3 тарифа — одинаковые размеры */
 .bottomRow {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 22px;
     max-width: 920px;
     margin: 0 auto;
     align-items: stretch;
 }
 
-/* Базовая карточка */
+/* ==========================================================================
+   БАЗОВАЯ КАРТОЧКА — одинаковые очертания для всех
+   ========================================================================== */
 .card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
     border-radius: 22px;
     padding: 32px 26px;
     display: flex;
     flex-direction: column;
     position: relative;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    /* высота одинаковая, кнопка прижата к низу */
+    height: 100%;
 }
 
 .card:hover {
-    border-color: var(--card-border-hover);
     transform: translateY(-5px);
-    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.16);
 }
 
 /* ==========================================================================
-   1. БЕЛЫЙ LIQUID GLASS (БЕСПЛАТНЫЙ ТРИАЛ)
+   1. СИНЯЯ (БАЗОВАЯ) — первый тариф
    ========================================================================== */
-.trialGlass {
-    background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.15) 0%,
-            rgba(255, 255, 255, 0.04) 100%);
-    border: 1.8px solid rgba(255, 255, 255, 0.45);
-    box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.45),
-        0 0 35px rgba(255, 255, 255, 0.15),
-        inset 0 0 25px rgba(255, 255, 255, 0.1);
-    padding: 38px 32px;
-    /* Чуть просторнее остальных */
-    transform: scale(1.02);
+.cardBlue {
+    background: radial-gradient(120% 120% at 50% 0%, rgba(56, 189, 248, 0.09) 0%, rgba(15, 23, 42, 0.96) 100%);
+    border: 1.8px solid var(--primary);
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.22);
 }
 
-.trialGlass:hover {
-    border-color: rgba(255, 255, 255, 0.9);
-    transform: scale(1.02) translateY(-5px);
-    box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.5),
-        0 0 50px rgba(255, 255, 255, 0.3),
-        inset 0 0 30px rgba(255, 255, 255, 0.2);
+.cardBlue:hover {
+    border-color: var(--primary-hover);
+    box-shadow: 0 12px 35px rgba(56, 189, 248, 0.35);
 }
 
-.badgeWhite {
-    background: #ffffff !important;
-    color: #090d16 !important;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6) !important;
+.badgeBlue {
+    background: var(--primary) !important;
+    color: #04101e !important;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6) !important;
 }
 
-.btnWhite {
-    background: #ffffff;
-    color: #090d16;
+.btnBlue {
+    background-color: var(--primary);
+    color: #04101e;
     font-weight: 800;
-    box-shadow: 0 0 24px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
     border: none;
 }
 
-.btnWhite:hover {
-    background: #f1f5f9;
-    box-shadow: 0 0 34px rgba(255, 255, 255, 0.7);
+.btnBlue:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.55);
     transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   2. ИЗУМРУДНЫЙ LIQUID GLASS (ЛЕГКИЙ ТАРИФ 13 ₽)
+   2. ИЗУМРУДНАЯ — второй тариф
    ========================================================================== */
-.emeraldGlass {
+.cardEmerald {
     background: linear-gradient(135deg,
             rgba(16, 185, 129, 0.18) 0%,
             rgba(16, 185, 129, 0.04) 100%);
@@ -119,12 +97,10 @@
         0 20px 45px rgba(0, 0, 0, 0.45),
         0 0 35px rgba(16, 185, 129, 0.18),
         inset 0 0 25px rgba(16, 185, 129, 0.08);
-    padding: 38px 30px;
 }
 
-.emeraldGlass:hover {
+.cardEmerald:hover {
     border-color: #10B981;
-    transform: translateY(-5px);
     box-shadow:
         0 25px 50px rgba(0, 0, 0, 0.5),
         0 0 50px rgba(16, 185, 129, 0.35),
@@ -152,22 +128,55 @@
 }
 
 /* ==========================================================================
-   3. КАРТОЧКА ХИТ ПРОДАЖ (60 ДНЕЙ)
+   3. БЕЛАЯ LIQUID GLASS — третий тариф
    ========================================================================== */
-.featured {
-    border-color: var(--primary);
-    background: radial-gradient(120% 120% at 50% 0%, rgba(56, 189, 248, 0.09) 0%, rgba(15, 23, 42, 0.96) 100%);
-    box-shadow: 0 0 35px rgba(56, 189, 248, 0.22);
+.cardWhite {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.04) 100%);
+    border: 1.8px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(255, 255, 255, 0.15),
+        inset 0 0 25px rgba(255, 255, 255, 0.1);
 }
 
-/* Общие бейджи */
+.cardWhite:hover {
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(255, 255, 255, 0.3),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.badgeWhite {
+    background: #ffffff !important;
+    color: #090d16 !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6) !important;
+}
+
+.btnWhite {
+    background: #ffffff;
+    color: #090d16;
+    font-weight: 800;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.4);
+    border: none;
+}
+
+.btnWhite:hover {
+    background: #f1f5f9;
+    box-shadow: 0 0 34px rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Общие элементы карточки
+   ========================================================================== */
 .badge {
     position: absolute;
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--primary);
-    color: #04101e;
     font-weight: 800;
     font-size: 0.72rem;
     padding: 4px 14px;
@@ -212,6 +221,7 @@
     margin: 0 0 26px 0;
     padding: 0;
     flex-grow: 1;
+    /* растягивает список, прижимая кнопку к низу */
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -230,7 +240,7 @@
     font-weight: 800;
 }
 
-/* Кнопки покупки */
+/* Кнопка покупки — общая база */
 .btnBuy {
     width: 100%;
     padding: 13px;
@@ -240,46 +250,12 @@
     cursor: pointer;
     transition: all 0.25s ease;
     border: 1px solid transparent;
+    margin-top: auto;
+    /* прижимает кнопку к низу карточки */
 }
 
-.btnPrimary {
-    background-color: var(--primary);
-    color: #04101e;
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-}
-
-.btnPrimary:hover {
-    background-color: var(--primary-hover);
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.55);
-    transform: translateY(-2px);
-}
-
-.btnSecondary {
-    background: rgba(15, 23, 42, 0.7);
-    border-color: var(--card-border);
-    color: var(--text-main);
-}
-
-.btnSecondary:hover {
-    border-color: var(--primary);
-    background: rgba(15, 23, 42, 0.95);
-    transform: translateY(-2px);
-}
-
-/* Адаптив под планшеты и мобилки */
+/* Адаптив */
 @media (max-width: 900px) {
-    .topRow {
-        grid-template-columns: 1fr;
-    }
-
-    .trialGlass {
-        transform: none;
-    }
-
-    .trialGlass:hover {
-        transform: translateY(-5px);
-    }
-
     .bottomRow {
         grid-template-columns: 1fr;
     }

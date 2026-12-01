@@ -14,19 +14,19 @@ export interface Tariff {
 }
 
 export const TARIFFS: Record<string, Tariff> = {
-    "trial": {
-        id: "trial",
-        name: "1 день бесплатно",
-        price: 0,
-        days: 1,
-        minutes: 0,
-        total_gb: 5,
-        devices: 3,
-        icon: "⚡",
-        badge: "Free Trial",
-        isTrial: true,
-        goalId: "free_24",
-    },
+    // "trial": {
+    //     id: "trial",
+    //     name: "1 день бесплатно",
+    //     price: 0,
+    //     days: 1,
+    //     minutes: 0,
+    //     total_gb: 5,
+    //     devices: 3,
+    //     icon: "⚡",
+    //     badge: "Free Trial",
+    //     isTrial: true,
+    //     goalId: "free_24",
+    // },
     // "1": {
     //     id: "1",
     //     name: "Trial-доступ (2 недели)",

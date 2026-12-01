@@ -6,15 +6,31 @@ interface PricingProps {
     onOpenTrial: () => void;
 }
 
+// Явное сопоставление индекса → стили карточки/бейджа/кнопки
+const themeMap = [
+    {
+        card: styles.cardBlue,
+        badge: styles.badgeBlue,
+        button: styles.btnBlue,
+    },
+    {
+        card: styles.cardEmerald,
+        badge: styles.badgeEmerald,
+        button: styles.btnEmerald,
+    },
+    {
+        card: styles.cardWhite,
+        badge: styles.badgeWhite,
+        button: styles.btnWhite,
+    },
+] as const;
+
 export const Pricing = ({ onSelectTariff, onOpenTrial }: PricingProps) => {
-    // Верхний ряд: Бесплатный триал и легкий тариф (13 руб)
     const trialPlan = TARIFFS["trial"];
-    const quickPlan = TARIFFS["30"];
 
     // Нижний ряд: 1 месяц, 2 месяца, 3 месяца
-    const regularPlans = [TARIFFS["60"], TARIFFS["90"]];
+    const regularPlans = [TARIFFS["30"], TARIFFS["60"], TARIFFS["90"]];
 
-    // Рендер фичей списка
     const renderFeatures = (plan: Tariff) => (
         <ul className={styles.featuresList}>
             <li className={styles.featureItem}>
@@ -42,73 +58,23 @@ export const Pricing = ({ onSelectTariff, onOpenTrial }: PricingProps) => {
                 <div className={styles.header}>
                     <h2 className={styles.title}>Тарифные планы</h2>
                     <p className={styles.subtitle}>
-                        Попробуйте бесплатно или выберите оптимальный период для работы и развлечений:
+                        Выберите оптимальный период для работы и развлечений:
                     </p>
                 </div>
 
-                <div className={styles.topRow}>
-                    {trialPlan && (
-                        <div className={`${styles.card} ${styles.trialGlass}`}>
-                            {trialPlan.badge && (
-                                <div className={`${styles.badge} ${styles.badgeWhite}`}>
-                                    {trialPlan.badge}
-                                </div>
-                            )}
-                            <div className={styles.icon}>{trialPlan.icon}</div>
-                            <h3 className={styles.planName}>{trialPlan.name}</h3>
-
-                            <div className={styles.cost}>0 ₽</div>
-                            <div className={styles.period}>на 24 часа без привязки карт</div>
-
-                            {renderFeatures(trialPlan)}
-
-                            <button
-                                type="button"
-                                onClick={onOpenTrial}
-                                className={`${styles.btnBuy} ${styles.btnWhite}`}
-                            >
-                                Попробовать бесплатно
-                            </button>
-                        </div>
-                    )}
-
-                    {quickPlan && (
-                        <div className={`${styles.card} ${styles.emeraldGlass}`}>
-                            {quickPlan.badge && (
-                                <div className={`${styles.badge} ${styles.badgeEmerald}`}>
-                                    {quickPlan.badge}
-                                </div>
-                            )}
-                            <div className={styles.icon}>{quickPlan.icon}</div>
-                            <h3 className={styles.planName}>{quickPlan.name}</h3>
-
-                            <div className={styles.cost}>{quickPlan.price} ₽</div>
-                            <div className={styles.period}>на 2 недели теста</div>
-
-                            {renderFeatures(quickPlan)}
-
-                            <button
-                                type="button"
-                                onClick={() => onSelectTariff(quickPlan)}
-                                className={`${styles.btnBuy} ${styles.btnEmerald}`}
-                            >
-                                Купить за {quickPlan.price} ₽
-                            </button>
-                        </div>
-                    )}
-                </div>
-
                 <div className={styles.bottomRow}>
-                    {regularPlans.map((plan) => {
-                        const isFeatured = Boolean(plan.featured);
+                    {regularPlans.map((plan, index) => {
+                        const theme = themeMap[index] ?? themeMap[0];
 
                         return (
                             <div
                                 key={plan.id}
-                                className={`${styles.card} ${isFeatured ? styles.featured : ""}`}
+                                className={`${styles.card} ${theme.card}`}
                             >
                                 {plan.badge && (
-                                    <div className={styles.badge}>{plan.badge}</div>
+                                    <div className={`${styles.badge} ${theme.badge}`}>
+                                        {plan.badge}
+                                    </div>
                                 )}
                                 <div className={styles.icon}>{plan.icon}</div>
                                 <h3 className={styles.planName}>{plan.name}</h3>
@@ -121,8 +87,7 @@ export const Pricing = ({ onSelectTariff, onOpenTrial }: PricingProps) => {
                                 <button
                                     type="button"
                                     onClick={() => onSelectTariff(plan)}
-                                    className={`${styles.btnBuy} ${isFeatured ? styles.btnPrimary : styles.btnSecondary
-                                        }`}
+                                    className={`${styles.btnBuy} ${theme.button}`}
                                 >
                                     Купить
                                 </button>
@@ -133,4 +98,4 @@ export const Pricing = ({ onSelectTariff, onOpenTrial }: PricingProps) => {
             </div>
         </section>
     );
-}
+};
